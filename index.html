@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Espetaria Granzoto - Delivery</title>
-    <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- Configurações Gerais e Cores --- */
+        /* --- Configurações Gerais e Cores Aprimoradas --- */
         :root {
             --cor-primaria: #ff4757; /* Vermelho Vibrante */
             --cor-secundaria: #ffd32a; /* Amarelo Dourado */
-            --cor-fundo: #121212;    /* Fundo Preto */
-            --cor-texto: #f5f5f5;    /* Branco/Cinza claro */
-            --cor-card: #1E1E1E;     /* Cinza Escuro */
+            --cor-fundo: #0A0A0A; /* Fundo Preto Mais Profundo */
+            --cor-texto: #f5f5f5; /* Branco/Cinza claro */
+            --cor-card: #1A1A1A; /* Cinza Escuro Suave */
+            --cor-sombra: rgba(0, 0, 0, 0.4);
         }
 
         * {
@@ -59,35 +60,62 @@
         }
 
         h1, h2, h3 {
-             font-family: 'Poppins', sans-serif;
-             font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
         }
 
         /* --- Cabeçalho --- */
         header {
-            background-color: var(--cor-card); padding: 10px 0; /* Padding ajustado */
+            background-color: var(--cor-card);
+            padding: 10px 0;
             border-bottom: 3px solid var(--cor-primaria);
-            position: sticky; top: 0; z-index: 100;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--cor-sombra);
         }
-        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
         .logo { 
             font-size: 28px;
             font-weight: 900;
             color: var(--cor-texto);
             text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
         }
-        nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
-        nav a { color: var(--cor-texto); font-weight: 500; font-size: 16px; }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        nav a {
+            color: var(--cor-texto);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--cor-primaria);
+            transform: translateY(-2px);
+        }
         
         /* --- Ícone do Carrinho --- */
         #cart-icon {
             position: relative;
             cursor: pointer;
+            transition: transform 0.3s ease;
         }
-        #cart-icon svg {
-            width: 32px;
-            height: 32px;
-            fill: var(--cor-texto);
+        #cart-icon:hover {
+            transform: scale(1.1);
+        }
+        #cart-icon i {
+            font-size: 32px;
+            color: var(--cor-texto);
         }
         #cart-count {
             position: absolute;
@@ -108,87 +136,157 @@
         
         /* --- Seção de Destaque (Hero) --- */
         .hero {
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://i.imgur.com/ARJzpqd.png');
-            background-size: cover; background-position: center; padding: 100px 0; text-align: center;
+            background-image: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://i.imgur.com/ARJzpqd.png');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         .hero h1 {
-            font-size: 52px;
+            font-size: 5vw;
             margin-bottom: 20px;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            text-shadow: 2px 2px 8px var(--cor-sombra);
             font-weight: 900;
+            line-height: 1.2;
         }
-        .hero p { font-size: 20px; margin-bottom: 30px; }
+        .hero p {
+            font-size: 1.5vw;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
         .btn {
-            background-color: var(--cor-primaria); color: white; padding: 15px 35px; border-radius: 5px;
-            font-size: 18px; font-weight: 700; transition: all 0.3s ease; border: none;
-            cursor: pointer; display: inline-block; text-transform: uppercase;
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
         }
-        .btn:hover { background-color: #ff5e6c; transform: scale(1.05); }
-        .btn:disabled { background-color: #777; cursor: not-allowed; }
+        .btn:hover {
+            background-color: #ff5e6c;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.6);
+        }
+        .btn:disabled {
+            background-color: #777;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
         
         /* --- Seção do Cardápio --- */
-        #cardapio { padding: 60px 0; }
+        #cardapio {
+            padding: 80px 0;
+        }
         .section-title {
             text-align: center;
-            font-size: 42px;
+            font-size: 48px;
             margin-bottom: 40px;
             color: var(--cor-texto);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            height: 4px;
+            width: 80px;
+            background-color: var(--cor-secundaria);
+            border-radius: 2px;
         }
         
-        /* --- Estilo das Abas (Tabs) --- */
+        /* --- Estilo das Abas (Tabs) Aprimorado --- */
         .tabs-container {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 40px;
+            gap: 15px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #222;
+            padding-bottom: 10px;
         }
         .tab-btn {
-            padding: 10px 20px;
-            border: 2px solid var(--cor-card);
+            padding: 12px 25px;
+            border: 2px solid #333;
             background-color: var(--cor-card);
             color: var(--cor-texto);
             font-family: 'Poppins', sans-serif;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 500;
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 2px 5px var(--cor-sombra);
         }
         .tab-btn:hover {
             border-color: var(--cor-secundaria);
+            background-color: #2a2a2a;
+            transform: translateY(-2px);
         }
         .tab-btn.active {
             background-color: var(--cor-primaria);
             border-color: var(--cor-primaria);
             color: white;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4);
         }
         .tab-content {
             display: none;
             padding-top: 20px;
+            animation: slideIn 0.5s ease-out;
         }
         .tab-content.active {
             display: block;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            gap: 40px;
         }
 
         .menu-card {
             background-color: var(--cor-card);
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             border: 1px solid #333;
+            box-shadow: 0 4px 15px var(--cor-sombra);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px var(--cor-sombra);
+            border-color: var(--cor-primaria);
         }
         .menu-card img {
             width: 100%;
             height: 200px;
             object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .menu-card:hover img {
+            transform: scale(1.05);
         }
         .menu-card-content {
             padding: 20px;
@@ -197,7 +295,7 @@
             flex-direction: column;
         }
         .menu-card h3 {
-            font-size: 22px;
+            font-size: 24px;
             color: var(--cor-texto);
             margin-bottom: 10px;
         }
@@ -213,23 +311,25 @@
             align-items: center;
         }
         .menu-card-price {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 700;
             color: var(--cor-secundaria);
         }
         .order-btn {
             background-color: var(--cor-primaria);
             color: white;
-            padding: 10px 15px;
-            font-size: 14px;
+            padding: 12px 20px;
+            font-size: 15px;
             border-radius: 5px;
             font-weight: bold;
             text-transform: uppercase;
             border: none;
             cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
         }
         .order-btn:hover {
             background-color: #ff5e6c;
+            transform: translateY(-2px);
         }
         
         /* --- Modal do Carrinho e Checkout --- */
@@ -241,89 +341,232 @@
             width: 100%;
             height: 100%;
             overflow: auto;
-            background-color: rgba(0,0,0,0.7);
+            background-color: rgba(0,0,0,0.8);
             display: none; /* Começa oculto */
+            animation: fadeIn 0.3s ease;
         }
         .modal-content {
             background-color: var(--cor-card);
-            margin: 10% auto;
-            padding: 20px;
-            border: 1px solid #888;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #333;
             width: 90%;
             max-width: 600px;
             border-radius: 10px;
             position: relative;
+            box-shadow: 0 10px 30px var(--cor-sombra);
+            animation: slideDown 0.4s ease-out;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         .close-button {
             color: #aaa;
             position: absolute;
-            top: 10px;
-            right: 25px;
-            font-size: 35px;
+            top: 15px;
+            right: 30px;
+            font-size: 40px;
             font-weight: bold;
             cursor: pointer;
+            transition: color 0.3s ease;
         }
-        #cart-items { max-height: 300px; overflow-y: auto; margin-bottom: 20px; }
+        .close-button:hover {
+            color: var(--cor-primaria);
+        }
+        #cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
         .cart-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #555;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+            transition: background-color 0.3s ease;
         }
-        .cart-item-details { display: flex; flex-direction: column; }
+        .cart-item:hover {
+            background-color: #222;
+        }
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+        }
         .quantity-controls button {
-            background: var(--cor-secundaria); color: var(--cor-fundo);
-            border: none; width: 25px; height: 25px; cursor: pointer;
+            background: var(--cor-secundaria);
+            color: var(--cor-fundo);
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
             font-weight: bold;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .quantity-controls button:hover {
+            transform: scale(1.1);
+            background-color: #ffe670;
         }
         .cart-summary {
-            text-align: right; margin-top: 20px;
-            font-size: 20px;
+            text-align: right;
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 700;
         }
         
         /* Checkout Form */
         #checkout-view { display: none; }
-        .form-group { margin-bottom: 15px; text-align: left; }
-        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--cor-texto);
+        }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 10px;
-            background-color: #555;
-            border: 1px solid #777;
-            border-radius: 5px;
+            padding: 12px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
             color: var(--cor-texto);
             font-size: 16px;
+            transition: border-color 0.3s ease;
         }
-        .modal-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+        }
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 15px;
+        }
         
         /* --- Rodapé --- */
-        footer { background-color: #121212; padding: 40px 0; text-align: center; border-top: 3px solid var(--cor-primaria); }
+        footer {
+            background-color: var(--cor-fundo);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 3px solid var(--cor-primaria);
+        }
         .footer-contact {
-            display: flex; justify-content: center; align-items: center;
-            gap: 30px; margin-top: 20px; flex-wrap: wrap;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 25px;
+            flex-wrap: wrap;
         }
         .social-icon {
-            display: flex; align-items: center; gap: 10px;
-            color: var(--cor-texto); font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--cor-texto);
+            font-size: 18px;
+            transition: color 0.3s ease, transform 0.3s ease;
         }
-        .social-icon svg { width: 28px; height: 28px; fill: currentColor; }
+        .social-icon:hover {
+            color: var(--cor-primaria);
+            transform: scale(1.05);
+        }
+        .social-icon i {
+            font-size: 28px;
+        }
 
         /* --- Menu Hambúrguer e Navegação Móvel --- */
-        #hamburger-menu { display: none; cursor: pointer; }
-        #hamburger-menu div { width: 30px; height: 3px; background-color: var(--cor-texto); margin: 6px 0; }
-        
+        #hamburger-menu {
+            display: none;
+            cursor: pointer;
+        }
+        #hamburger-menu .bar {
+            width: 30px;
+            height: 3px;
+            background-color: var(--cor-texto);
+            margin: 6px 0;
+            transition: all 0.3s ease;
+        }
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--cor-card);
+            border-top: 1px solid #333;
+            padding: 10px 0;
+            box-shadow: 0 4px 10px var(--cor-sombra);
+            animation: slideDownNav 0.3s ease;
+        }
+        .mobile-nav.active {
+            display: flex;
+        }
+        .mobile-nav a {
+            padding: 15px 20px;
+            color: var(--cor-texto);
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+        .mobile-nav a:hover {
+            background-color: #2a2a2a;
+        }
+        @keyframes slideDownNav {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
         /* --- Layout Responsivo --- */
         @media (max-width: 768px) {
             nav ul { display: none; } /* Esconde menu principal */
             .header-content {
-                display: grid;
-                grid-template-columns: 1fr auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
             }
             #hamburger-menu { display: block; }
-            .hero h1 { font-size: 36px; }
-            .section-title { font-size: 32px; }
+
+            .hero {
+                padding: 80px 0;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .hero p {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+            .section-title { font-size: 36px; }
+
+            .tabs-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo { font-size: 24px; }
+            .hero h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .menu-card-price { font-size: 24px; }
+            .order-btn { padding: 10px 15px; font-size: 12px; }
+            .footer-contact {
+                flex-direction: column;
+                gap: 20px;
+            }
         }
     </style>
 </head>
@@ -333,23 +576,27 @@
             <div class="logo">
                 Espetaria Granzoto
             </div>
-            <nav>
+            <nav id="main-nav">
                 <ul>
                     <li><a href="#cardapio">Cardápio</a></li>
                     <li><a href="#contato">Contato</a></li>
                     <li>
                         <div id="cart-icon">
-                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" /></svg>
+                            <i class="fas fa-shopping-cart"></i>
                             <span id="cart-count">0</span>
                         </div>
                     </li>
                 </ul>
             </nav>
             <div id="hamburger-menu">
-                <div></div>
-                <div></div>
-                <div></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
             </div>
+            <nav class="mobile-nav" id="mobile-nav">
+                <a href="#cardapio">Cardápio</a>
+                <a href="#contato">Contato</a>
+            </nav>
         </div>
     </header>
 
@@ -361,7 +608,7 @@
                 <a href="#cardapio" class="btn">Ver Cardápio</a>
             </div>
         </section>
-
+        
         <section id="cardapio">
             <div class="container">
                 <h2 class="section-title">Nosso Cardápio</h2>
@@ -396,23 +643,21 @@
             <p>&copy; 2025 Espetaria Granzoto. Todos os direitos reservados.</p>
             <div class="footer-contact">
                 <a href="https://www.instagram.com/granzoto.espetos?utm_source=ig_web_button_share_sheet&igsh=YzRyZnE0ajBzdWlv" target="_blank" rel="noopener noreferrer" class="social-icon">
-                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664 4.771 4.919 4.919C8.415 2.175 8.796 2.163 12 2.163m0-2.163C8.74 0 8.333.012 7.053.072 2.695.272.273 2.69.073 7.052.012 8.333 0 8.74 0 12s.012 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.988 8.74 24 12 24s3.667-.012 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98C23.988 15.667 24 15.26 24 12s-.012-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.012 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"></path></svg>
+                    <i class="fab fa-instagram"></i>
                     <span>@granzoto.espetos</span>
                 </a>
                 <a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener noreferrer" class="social-icon">
-                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.996 0-3.935-.53-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.001 2.267.655 4.398 1.803 6.182l-.341 1.236 1.241-.328z"></path></svg>
+                    <i class="fab fa-whatsapp"></i>
                     <span>(65) 99810-9823</span>
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- Modal do Carrinho -->
     <div id="cart-modal">
         <div class="modal-content">
             <span class="close-button">&times;</span>
 
-            <!-- Tela 1: Resumo do Carrinho -->
             <div id="cart-view">
                 <h2>Seu Pedido</h2>
                 <div id="cart-items"></div>
@@ -422,7 +667,6 @@
                 </div>
             </div>
 
-            <!-- Tela 2: Formulário de Checkout -->
             <div id="checkout-view">
                 <h2>Detalhes da Entrega</h2>
                 <form id="checkout-form">
@@ -499,22 +743,22 @@
                     { id: 27, name: 'Batata Recheada Strogonoff de Carne', description: '', price: 30.00, image: 'https://i.imgur.com/O6t9t5B.jpeg' },
                     { id: 28, name: 'Batata Recheada Strogonoff de Frango', description: '', price: 30.00, image: 'https://i.imgur.com/O6t9t5B.jpeg' }
                 ],
-                 adicionais: [
-                    { id: 201, name: 'Farofa', price: 4.00, description: 'Porção extra de farofa temperada.', image: 'https://placehold.co/400x300/a05a2c/ffffff?text=Farofa' },
-                    { id: 202, name: 'Mandioca', price: 4.00, description: 'Porção extra de mandioca cozida.', image: 'https://placehold.co/400x300/a05a2c/ffffff?text=Mandioca' },
-                    { id: 203, name: 'Arroz', price: 5.00, description: 'Porção extra de arroz branco.', image: 'https://placehold.co/400x300/a05a2c/ffffff?text=Arroz' },
-                    { id: 204, name: 'Pão de Alho', price: 7.00, description: 'Unidade de pão de alho artesanal.', image: 'https://placehold.co/400x300/a05a2c/ffffff?text=Pão+de+Alho' },
+                adicionais: [
+                    { id: 201, name: 'Farofa', price: 4.00, description: 'Porção extra de farofa temperada.', image: 'https://i.imgur.com/S8Y8n2o.jpeg' },
+                    { id: 202, name: 'Mandioca', price: 4.00, description: 'Porção extra de mandioca cozida.', image: 'https://i.imgur.com/8m5sQ7G.jpeg' },
+                    { id: 203, name: 'Arroz', price: 5.00, description: 'Porção extra de arroz branco.', image: 'https://i.imgur.com/7H5dCgJ.jpeg' },
+                    { id: 204, name: 'Pão de Alho', price: 7.00, description: 'Unidade de pão de alho artesanal.', image: 'https://i.imgur.com/9vWw1oZ.jpeg' },
                     { id: 205, name: 'Queijo Coalho', price: 9.00, description: 'Espetinho de queijo coalho na brasa.', image: 'https://i.imgur.com/0o3eJ7b.jpeg' }
                 ],
                 bebidas: [
-                    { id: 29, name: 'Água', description: '', price: 5.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Água' },
-                    { id: 30, name: 'Refrigerante Lata', description: '', price: 6.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Refri+Lata' },
-                    { id: 31, name: 'Refrigerante 1,5L', description: '', price: 12.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Refri+1,5L' },
-                    { id: 32, name: 'Coca-Cola 1L', description: '', price: 10.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Coca+1L' },
-                    { id: 33, name: 'Tubaína', description: '', price: 10.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Tubaína' },
-                    { id: 34, name: 'Brahma 600ml', description: '', price: 11.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Brahma' },
-                    { id: 35, name: 'Original 600ml', description: '', price: 13.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Original' },
-                    { id: 36, name: 'Heineken Long Neck', description: '', price: 10.00, image: 'https://placehold.co/400x300/2c3e50/ffffff?text=Heineken' }
+                    { id: 29, name: 'Água', description: '', price: 5.00, image: 'https://i.imgur.com/A6jE5L2.jpeg' },
+                    { id: 30, name: 'Refrigerante Lata', description: '', price: 6.00, image: 'https://i.imgur.com/F0jYv8l.jpeg' },
+                    { id: 31, name: 'Refrigerante 1,5L', description: '', price: 12.00, image: 'https://i.imgur.com/i4x5W1U.jpeg' },
+                    { id: 32, name: 'Coca-Cola 1L', description: '', price: 10.00, image: 'https://i.imgur.com/p0vTj9H.jpeg' },
+                    { id: 33, name: 'Tubaína', description: '', price: 10.00, image: 'https://i.imgur.com/gK9qQ4a.jpeg' },
+                    { id: 34, name: 'Brahma 600ml', description: '', price: 11.00, image: 'https://i.imgur.com/d6g4O4b.jpeg' },
+                    { id: 35, name: 'Original 600ml', description: '', price: 13.00, image: 'https://i.imgur.com/bW3l8uY.jpeg' },
+                    { id: 36, name: 'Heineken Long Neck', description: '', price: 10.00, image: 'https://i.imgur.com/L8oE4oN.jpeg' }
                 ]
             };
             const allProducts = Object.values(menu).flat();
@@ -527,6 +771,8 @@
             const checkoutForm = document.getElementById('checkout-form');
             const backToCartBtn = document.getElementById('back-to-cart-btn');
             const submitOrderBtn = document.getElementById('submit-order-btn');
+            const hamburgerMenu = document.getElementById('hamburger-menu');
+            const mobileNav = document.getElementById('mobile-nav');
 
             // --- FUNÇÕES DO CARRINHO ---
             const formatPrice = (price) => `R$ ${price.toFixed(2).replace('.', ',')}`;
@@ -722,9 +968,12 @@
                     document.getElementById(tab.dataset.tab).classList.add('active');
                 });
             });
+
+            // Lógica do menu hambúrguer para celular
+            hamburgerMenu.addEventListener('click', () => {
+                mobileNav.classList.toggle('active');
+            });
         });
     </script>
-
 </body>
 </html>
-
